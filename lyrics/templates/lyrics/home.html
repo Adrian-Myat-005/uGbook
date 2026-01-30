@@ -1,0 +1,40 @@
+{% extends 'lyrics/base.html' %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3">
+  <div class="container-fluid py-5">
+    <h1 class="display-5 fw-bold">Welcome to uGbook</h1>
+    <p class="col-md-8 fs-4">The ultimate source for song lyrics. Browse our collection or search for your favorites.</p>
+    <a href="{% url 'artist_list' %}" class="btn btn-primary btn-lg" type="button">Browse Artists</a>
+  </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <h2>Latest Added Songs</h2>
+        <div class="list-group">
+            {% for song in latest_songs %}
+            <a href="{% url 'song_detail' song.id %}" class="list-group-item list-group-item-action">
+                <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">{{ song.title }}</h5>
+                <small class="text-muted">{{ song.created_at|date:"M d" }}</small>
+                </div>
+                <p class="mb-1">{{ song.artist.name }}</p>
+            </a>
+            {% empty %}
+            <p>No songs added yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="col-md-4">
+        <h3>Featured Artists</h3>
+        <ul class="list-group list-group-flush">
+            {% for artist in featured_artists %}
+            <li class="list-group-item"><a href="{% url 'artist_detail' artist.id %}">{{ artist.name }}</a></li>
+            {% empty %}
+            <li class="list-group-item">No artists found.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

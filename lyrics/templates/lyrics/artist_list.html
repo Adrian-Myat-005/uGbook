@@ -1,0 +1,29 @@
+{% extends 'lyrics/base.html' %}
+
+{% block title %}All Artists - uGbook{% endblock %}
+
+{% block content %}
+<h1>Artists</h1>
+<div class="row row-cols-1 row-cols-md-3 g-4 mt-2">
+    {% for artist in artists %}
+    <div class="col">
+        <div class="card h-100">
+            {% if artist.image %}
+            <img src="{{ artist.image.url }}" class="card-img-top" alt="{{ artist.name }}" style="height: 200px; object-fit: cover;">
+            {% else %}
+            <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 200px;">
+                <span class="fs-1">{{ artist.name|slice:":1" }}</span>
+            </div>
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title"><a href="{% url 'artist_detail' artist.id %}" class="text-decoration-none text-dark">{{ artist.name }}</a></h5>
+                <p class="card-text text-truncate">{{ artist.bio }}</p>
+                <a href="{% url 'artist_detail' artist.id %}" class="btn btn-sm btn-outline-primary">View Songs</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No artists found.</p>
+    {% endfor %}
+</div>
+{% endblock %}

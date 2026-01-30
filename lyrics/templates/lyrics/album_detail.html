@@ -1,0 +1,37 @@
+{% extends 'lyrics/base.html' %}
+
+{% block title %}{{ album.title }} - {{ album.artist.name }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        {% if album.cover_image %}
+        <img src="{{ album.cover_image.url }}" class="img-fluid rounded mb-3 shadow" alt="{{ album.title }}">
+        {% else %}
+        <div class="bg-dark text-white d-flex align-items-center justify-content-center rounded mb-3 shadow" style="height: 300px;">
+            <span class="display-4">No Cover</span>
+        </div>
+        {% endif %}
+    </div>
+    <div class="col-md-8">
+        <h2>{{ album.title }}</h2>
+        <h4 class="text-muted"><a href="{% url 'artist_detail' album.artist.id %}" class="text-decoration-none text-secondary">{{ album.artist.name }}</a></h4>
+        {% if album.release_date %}
+        <p>Released: {{ album.release_date }}</p>
+        {% endif %}
+
+        <h3 class="mt-4">Tracklist</h3>
+        <ol class="list-group list-group-numbered">
+            {% for song in album.songs.all %}
+            <li class="list-group-item d-flex justify-content-between align-items-start">
+                <div class="ms-2 me-auto">
+                    <div class="fw-bold"><a href="{% url 'song_detail' song.id %}" class="text-decoration-none text-dark">{{ song.title }}</a></div>
+                </div>
+            </li>
+            {% empty %}
+            <p>No songs added to this album yet.</p>
+            {% endfor %}
+        </ol>
+    </div>
+</div>
+{% endblock %}

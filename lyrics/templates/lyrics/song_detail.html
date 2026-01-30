@@ -1,0 +1,36 @@
+{% extends 'lyrics/base.html' %}
+
+{% block title %}{{ song.title }} Lyrics - {{ song.artist.name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+              <li class="breadcrumb-item"><a href="{% url 'artist_list' %}">Artists</a></li>
+              <li class="breadcrumb-item"><a href="{% url 'artist_detail' song.artist.id %}">{{ song.artist.name }}</a></li>
+              {% if song.album %}
+              <li class="breadcrumb-item"><a href="{% url 'album_detail' song.album.id %}">{{ song.album.title }}</a></li>
+              {% endif %}
+              <li class="breadcrumb-item active" aria-current="page">{{ song.title }}</li>
+            </ol>
+        </nav>
+
+        <h1 class="mb-3">{{ song.title }}</h1>
+        <h4 class="text-muted mb-4">by <a href="{% url 'artist_detail' song.artist.id %}">{{ song.artist.name }}</a></h4>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="lyrics-text">
+{{ song.lyrics }}
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a href="{% url 'artist_detail' song.artist.id %}" class="btn btn-outline-primary">&larr; More from {{ song.artist.name }}</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
